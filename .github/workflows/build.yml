@@ -1,0 +1,138 @@
+name: Build
+
+on:
+  push:
+    branches: [main, develop]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # ============================================
+  # C++ DLL Build
+  # ============================================
+  build-cpp:
+    name: Build C++ DLL (Windows)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+        working-directory: ${{ github.workspace }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSYS2
+        uses: msYS2/setup-msys2@v2
+        with:
+          msystem: mingw64
+          update: true
+          install: |
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-make
+
+      - name: Configure CMake
+        shell: msys2 {0}
+        run: |
+          cd ${{ github.workspace }}
+          mkdir -p build
+          cd build
+          cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
+
+      - name: Build
+        shell: msys2 {0}
+        run: |
+          cd ${{ github.workspace }}/build
+          cmake --build . --config Release
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp-dll
+          path: |
+            build/lib/*.dll
+            build/lib/*.a
+          retention-days: 30
+
+  # ============================================
+  # Go Build
+  # ============================================
+  build-go:
+    name: Build Go Backend
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+          cache: true
+
+      - name: Download Dependencies
+        run: |
+          cd ${{ github.workspace }}/src/go
+          go mod download
+
+      - name: Build
+        run: |
+          cd ${{ github.workspace }}/src/go
+          go build -o ../build/spotify-taskbar-lyrics.exe ./cmd
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-binary
+          path: |
+            ${{ github.workspace }}/src/build/*.exe
+          retention-days: 30
+
+  # ============================================
+  # Release (only on tags)
+  # ============================================
+  release:
+    name: Create Release
+    needs: [build-cpp, build-go]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download DLL
+        uses: actions/download-artifact@v4
+        with:
+          name: cpp-dll
+          path: release
+
+      - name: Download Go Binary
+        uses: actions/download-artifact@v4
+        with:
+          name: go-binary
+          path: release
+
+      - name: Prepare Release
+        run: |
+          cd release
+          # Rename artifacts
+          mv lib/SpotifyTaskbarLyrics.dll . 2>/dev/null || true
+          ls -la
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: release/**
+          generate_release_notes: true

@@ -1,0 +1,144 @@
+# Spotify Taskbar Lyrics 配置示例
+# 复制此文件为 config.toml 并修改配置
+
+# ===========================================
+# 通用设置
+# ===========================================
+[general]
+# 是否启用插件
+enable = true
+
+# 日志级别: debug, info, warn, error
+log_level = "info"
+
+# 日志文件路径
+log_file = "spotify-taskbar-lyrics.log"
+
+# ===========================================
+# Spotify 设置
+# ===========================================
+[spotify]
+# Spotify API 配置
+# 从 https://developer.spotify.com/dashboard 创建应用获取
+client_id = "your-spotify-client-id"
+client_secret = "your-spotify-client-secret"
+
+# 播放设备 ID（可选，不填则使用当前活跃设备）
+device_id = ""
+
+# 轮询间隔（毫秒）
+poll_interval = 1000
+
+# ===========================================
+# 歌词设置
+# ===========================================
+[lyrics]
+# 歌词来源优先级
+# 可选: qq_music, netease, musixmatch
+sources = ["qq_music", "netease"]
+
+# 是否自动搜索翻译
+enable_translation = true
+
+# 歌词缓存目录
+cache_dir = "lyrics_cache"
+
+# 缓存过期时间（天）
+cache_expire_days = 30
+
+# ===========================================
+# 任务栏歌词设置
+# ===========================================
+[lyrics.taskbar]
+# 是否启用任务栏歌词
+enable = true
+
+# 窗口对齐方式
+# 0 = 自动（根据任务栏图标位置自动调整）
+# 1 = 左对齐
+# 2 = 居中
+# 3 = 右对齐
+window_alignment = 0
+
+# 边距设置（像素）
+margin_left = 10
+margin_right = 10
+
+# 行间距（像素）
+line_spacing = 4
+
+# 字体设置
+[lyrics.taskbar.font]
+# 字体名称
+family = "Microsoft YaHei UI"
+
+# 主歌词字体大小
+size_primary = 20
+
+# 副歌词（翻译）字体大小
+size_secondary = 13
+
+# 字重 (100-900)
+weight_primary = 500
+weight_secondary = 400
+
+# 对齐方式
+# 0 = 左对齐
+# 1 = 右对齐
+# 2 = 居中
+align_primary = 0
+align_secondary = 0
+
+# ===========================================
+# 主题设置
+# ===========================================
+[lyrics.taskbar.theme]
+# 是否跟随系统主题
+follow_system_theme = true
+
+# 跟随系统主题时的颜色
+[lyrics.taskbar.theme.auto]
+# 深色模式
+dark_main = 0xFFFFFFFF      # 白色
+dark_sub = 0xFFCCCCCC      # 浅灰色
+
+# 浅色模式
+light_main = 0xFF000000    # 黑色
+light_sub = 0xFF666666     # 深灰色
+
+# 自定义颜色（当 follow_system_theme = false 时生效）
+[lyrics.taskbar.theme.custom]
+main_color = 0xFFFFFFFF     # ARGB 格式
+sub_color = 0xFF999999
+
+# ===========================================
+# 快捷键设置
+# ===========================================
+[shortcuts]
+# 快捷键使用 Windows 格式
+# 例如: Ctrl+Shift+L 表示 显示/隐藏歌词
+
+# 显示/隐藏歌词
+toggle_visibility = "Ctrl+Shift+L"
+
+# 增大字体
+increase_font_size = ")"
+
+# 减小字体
+decrease_font_size = "("
+
+# ===========================================
+# 高级设置
+# ===========================================
+[advanced]
+# IPC 通信端口
+ipc_port = 8765
+
+# 代理设置（用于访问 Spotify API）
+# proxy = "http://127.0.0.1:7890"
+
+# 最大重试次数
+max_retries = 3
+
+# 是否启用调试模式
+debug_mode = false

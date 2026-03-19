@@ -1,0 +1,6 @@
+[submodule "libs/Lyricify-Lyrics-Helper"]
+    path = libs/Lyricify-Lyrics-Helper
+    url = https://github.com/WXRIW/Lyricify-Lyrics-Helper.git
+[submodule "libs/Taskbar-Lyrics"]
+    path = libs/Taskbar-Lyrics
+    url = https://github.com/mo-jinran/Taskbar-Lyrics.git

@@ -1,0 +1,63 @@
+# Build outputs
+bin/
+build/
+lib/
+obj/
+out/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# Logs
+*.log
+logs/
+
+# Config (local, not to be committed)
+config.toml
+settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# C++ intermediate
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Dependencies (子模块)
+libs/Lyricify-Lyrics-Helper/
+libs/Taskbar-Lyrics/
+
+# Lyrics cache
+lyrics_cache/
+
+# Release
+release/
+dist/
